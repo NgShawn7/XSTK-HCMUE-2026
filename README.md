@@ -1,6 +1,9 @@
-﻿# XSTK HCMUE 2026 â€” Há»c thuá»™c cÃ¡ch trÃ¬nh bÃ y (COMP1501)
+# XSTK HCMUE 2026 — HTML Hoc Thuoc Cach Trinh Bay (COMP1501)
 
-File HTML há»c thuá»™c cÃ¡ch trÃ¬nh bÃ y XÃ¡c suáº¥t Thá»‘ng kÃª (LÃª VÄƒn Äáº¡t), cháº¡y offline hoÃ n toÃ n.
+File HTML học thuộc cách trình bày Xác suất Thống kê (Lê Văn Đạt), chạy offline hoàn toàn, mở bằng trình duyệt bất kỳ.
 
-- Má»Ÿ trá»±c tiáº¿p: `index.html` (hoáº·c `Hoc_Thuat_Cach_Trinh_Bay_XSTK_COMP1501.html`)
-- Ná»™i dung: 15 dáº¡ng bÃ i Ã— 3 cháº¿ Ä‘á»™ luyá»‡n (Há»c máº«u / Láº­t tá»«ng bÆ°á»›c / Äiá»n khuyáº¿t cháº¥m Ä‘iá»ƒm), luyá»‡n váº½ 3 SÆ¡ Ä‘á»“ tá»«ng táº§ng, Ä‘á»“ thá»‹ tÆ°Æ¡ng tÃ¡c, 24 Flashcards, 13 báº«y lá»—i sai, cÃ´ng cá»¥ nháº­n dáº¡ng Ä‘á» 15 giÃ¢y, vÃ  bÃ¡o cÃ¡o Ä‘á»‘i chiáº¿u 26 má»¥c vá»›i file `.md` (xuáº¥t bÃ¡o cÃ¡o `.md` ngay trong trang).
+- Mở trực tiếp: index.html hoặc Hoc_Thuat_Cach_Trinh_Bay_XSTK_COMP1501.html
+- 15 dạng bài × 3 chế độ: Học mẫu, Lật từng bước, Điền khuyết chấm điểm
+- Phòng luyện vẽ 3 Sơ đồ từng tầng (đủ 2 bản Sơ đồ 2B), đồ thị minh họa tương tác
+- 24 Flashcards, 13 bẫy lỗi sai khi nhìn ảnh Chuẩn, công cụ nhận dạng đề trong 15 giây
+- Báo cáo đối chiếu 26 mục với file .md, có nút xuất báo cáo .md riêng trong trang
