@@ -1,6 +1,6 @@
 # XSTK HCMUE 2026 — Học thuộc cách trình bày (COMP1501)
 
-File HTML học thuộc cách trình bày Xác suất Thống kê (Lê Văn Đạt), chạy offline hoàn toàn.
+File HTML học thuộc cách trình bày Xác suất Thống kê, chạy offline hoàn toàn.
 
 - **Mở trực tiếp:** `index.html` (hoặc `Hoc_Thuat_Cach_Trinh_Bay_XSTK_COMP1501.html`) — tải về rồi double-click là chạy.
 - **Nội dung:**
