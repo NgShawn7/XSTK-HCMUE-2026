@@ -430,90 +430,81 @@ function nbBracketFrame(x, y, w, h, color) {
   return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round"/>';
 }
 
-/* ============ SO DO 1: Khung tong 085 + chi tiet 092 ============ */
+/* ============ SO DO 1: Cau truc chot (Phu thuoc 3 nhanh con), kieu chu tren giay ============ */
+function nbPlainLine(x1, y1, x2, y2, color) {
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (color || '#1e3a8a') + '" stroke-width="1.7" stroke-linecap="round"/>';
+}
 function svgSodo1() {
   const uid = nbUid('sd1');
+  const BLUE = '#1e3a8a';
+  const INK = '#1e40af';
   let L1 = '', L2 = '', L3 = '', L4 = '';
 
-  /* --- TANG 1: Goc Phep thu -> Loai tru / Tuan tu -> Doc lap / Phu thuoc --- */
-  L1 += nbBox(520, 22, 340, 52, 'Phép thử (Hành động)', { size: 21, stroke: '#1e293b', c: '#1e3a8a', sw: 2.2 });
-  L1 += nbArrow(575, 74, 240, 134, 'b', uid) + nbArrow(812, 74, 760, 134, 'b', uid);
-  L1 += nbBox(120, 134, 192, 48, 'Loại trừ', { size: 21, stroke: '#1e293b', c: '#b91c1c', sw: 2 });
-  L1 += '<g>' +
-    nbText(34, 210, 'Bài Tiếng Pháp /', { size: 15.5, hand: true, anchor: 'start', c: '#1e3a8a' }) +
-    nbText(34, 236, 'Tiếng Hàn', { size: 15.5, hand: true, anchor: 'start', c: '#1e3a8a' }) +
-    nbText(34, 270, '(Chỉ 1 hành động)', { size: 15, hand: true, anchor: 'start', c: '#1e3a8a' }) +
-    nbText(34, 296, '(Dùng sơ đồ Venn)', { size: 15, hand: true, anchor: 'start', c: '#1e3a8a' }) +
-  '</g>';
-  L1 += nbBox(680, 134, 136, 48, 'Tuần tự', { size: 21, stroke: '#1e293b', c: '#1e3a8a', sw: 2 });
-  L1 += nbText(828, 165, '(2 hành động trở lên)', { size: 19, b: true, anchor: 'start', c: '#1e3a8a', hand: true });
-  L1 += nbArrow(706, 182, 358, 244, 'b', uid) + nbArrow(794, 182, 1108, 244, 'b', uid);
-  L1 += nbText(330, 272, 'Độc lập', { size: 22, b: true, bg: '#bbf7d0', c: '#166534', hand: true, w: 88 });
-  L1 += nbText(1125, 272, 'Phụ thuộc', { size: 22, b: true, bg: '#bbf7d0', c: '#166534', hand: true, w: 104 });
+  function t(x, y, s, size, b) {
+    return nbText(x, y, s, { size: size || 17, b: b !== false, c: INK, hand: true });
+  }
 
-  /* --- TANG 2: Xương sống từng nhánh --- */
-  L2 += nbText(330, 320, '{ 2 ng đi săn · 2 đồng xu }', { size: 14.5, bg: '#fed7aa', c: '#7c2d12', hand: true });
-  L2 += nbArrow(330, 338, 330, 372, 'b', uid);
-  L2 += nbText(330, 404, 'Quy tắc nhân XS', { size: 20, b: true, c: '#1e3a8a', hand: true });
-  L2 += nbText(330, 434, 'Quy tắc cộng XS', { size: 20, b: true, c: '#1e3a8a', hand: true });
+  /* ---- TANG 1: Khung phan loai goc (khong mui ten tren duong chia nhanh) ---- */
+  L1 += t(620, 48, 'Phép thử (Hành động)', 23, true);
+  L1 += '<line x1="515" y1="58" x2="725" y2="58" stroke="' + BLUE + '" stroke-width="1.4"/>';
+  L1 += nbPlainLine(555, 64, 172, 124) + nbPlainLine(680, 64, 728, 120);
 
-  L2 += '<line x1="1042" y1="316" x2="1042" y2="964" stroke="#64748b" stroke-width="1.8"/>';
-  L2 += nbArrow(1086, 288, 832, 344, 'b', uid) + nbArrow(1168, 288, 1215, 344, 'b', uid);
-  L2 += nbText(825, 372, 'Quy tắc nhân tổng quát', { size: 17, b: true, bg: '#fbcfe8', c: '#9d174d' });
-  L2 += nbText(1218, 372, 'CT XS đầy đủ & Bayes', { size: 16.5, b: true, bg: '#fbcfe8', c: '#9d174d' });
+  L1 += t(170, 146, 'Loại trừ', 22, true);
+  L1 += nbText(170, 192, 'Bài Tiếng Pháp /', { size: 15, c: INK, hand: true });
+  L1 += nbText(170, 216, 'Tiếng Hàn', { size: 15, c: INK, hand: true });
+  L1 += nbText(170, 252, 'Chỉ 1 hành động', { size: 15.5, c: INK, hand: true });
+  L1 += nbText(170, 280, 'Dùng sơ đồ Venn', { size: 15.5, c: INK, hand: true });
 
-  /* --- TANG 3: Dạng bài cụ thể & hướng dẫn viết từng mục --- */
-  L3 += nbArrow(330, 448, 330, 490, 'b', uid);
-  L3 += nbBox(222, 494, 216, 50, 'Nhị thức', { size: 22, stroke: '#1e3a8a', c: '#1e3a8a', sw: 2.2 });
-  L3 += nbText(452, 516, '3 ng mua', { size: 14, anchor: 'start', hand: true, c: '#4338ca' });
-  L3 += nbText(452, 538, 'hàng', { size: 14, anchor: 'start', hand: true, c: '#4338ca' });
+  L1 += t(730, 142, 'Tuần tự', 22, true);
+  L1 += nbText(730, 170, '2 hành động trở lên', { size: 15, c: INK, hand: true });
+  L1 += nbPlainLine(700, 184, 498, 244) + nbPlainLine(768, 184, 1052, 244);
+  L1 += t(480, 270, 'Độc lập', 22, true);
+  L1 += t(1070, 270, 'Phụ thuộc', 22, true);
 
-  L3 += nbText(825, 418, 'Bài mua máy ảnh KT số', { size: 15, bg: '#fed7aa', c: '#7c2d12' });
-  L3 += '<g font-family="Segoe UI, Arial, sans-serif">' +
-    nbText(618, 466, '+ Dùng CT XS có điều kiện', { size: 15, anchor: 'start', c: '#1e3a8a', b: true }) +
-    nbText(630, 492, '/ Quy tắc nhân tổng quát', { size: 14.5, anchor: 'start', c: '#1e3a8a' }) +
-    nbText(618, 520, '+ “Cả hai” dùng bổ đề Venn', { size: 15, anchor: 'start', c: '#1e3a8a' }) +
-  '</g>';
-  L3 += nbText(825, 568, 'Bài mua vé số', { size: 15, bg: '#fed7aa', c: '#7c2d12' });
-  L3 += nbText(825, 618, '+ Biến cố đối / tổng / tích', { size: 15, b: true, bg: '#fbcfe8', c: '#9d174d' });
+  /* ---- TANG 2: Tieu de cac nhanh con (Phu thuoc toa 3 nhanh con) ---- */
+  L2 += t(470, 318, '2 người đi săn', 17, false);
+  L2 += t(470, 346, '2 đồng xu', 17, false);
 
-  L3 += nbText(1218, 418, 'Bài 3 cái hộp', { size: 15, b: true, bg: '#fed7aa', c: '#7c2d12' });
-  L3 += nbArrow(1176, 434, 1142, 472, 'b', uid) + nbArrow(1260, 434, 1294, 472, 'b', uid);
-  L3 += '<rect x="1060" y="478" width="162" height="56" rx="4" fill="#fbcfe8" opacity="0.85"/>';
-  L3 += nbText(1141, 501, '1 bên là CT', { size: 14.5, b: true, c: '#9d174d' }) + nbText(1141, 525, 'XS đầy đủ', { size: 14.5, b: true, c: '#9d174d' });
-  L3 += '<rect x="1230" y="478" width="138" height="56" rx="4" fill="#fbcfe8" opacity="0.85"/>';
-  L3 += nbText(1299, 501, '1 bên là ĐL', { size: 14, b: true, c: '#9d174d' }) + nbText(1299, 525, 'Bayes', { size: 15, b: true, c: '#9d174d' });
+  /* 3 tia tu Phu thuoc toi 3 cot ngang hang (duong ke khong mui ten) */
+  L2 += nbPlainLine(1052, 290, 845, 342) + nbPlainLine(1070, 290, 1085, 342) + nbPlainLine(1088, 290, 1325, 342);
 
-  /* --- TANG 4: Bước kết bài & câu chứng minh bắt buộc --- */
-  L4 += nbArrow(330, 548, 330, 652, 'b', uid);
-  L4 += '<rect x="148" y="656" width="364" height="86" rx="3" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>';
-  L4 += nbText(330, 691, '+ Viết hàm phân bố XS', { size: 17.5, b: true, c: '#9d174d' });
-  L4 += nbText(330, 725, '+ Vẽ biểu đồ PB XS', { size: 17.5, b: true, c: '#9d174d' });
-  L4 += nbText(330, 766, '(092 ghi: + Vẽ biểu đồ PB XS / + Viết hàm mật độ)', { size: 12.5, c: '#64748b' });
+  L2 += t(845, 366, 'Bài mua máy', 17.5, true) + t(845, 392, 'ảnh KT số', 17.5, true);
+  L2 += t(1085, 366, 'Bài mua vé số', 17.5, true);
+  L2 += t(1325, 366, '3 cái hộp', 18, true);
 
-  L4 += '<rect x="30" y="800" width="560" height="184" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="7 4"/>';
-  L4 += nbText(310, 831, 'Câu CM độc lập & điều kiện Nhị thức (bắt buộc viết)', { size: 14.5, b: true, c: '#1d4ed8' });
-  L4 += nbText(46, 864, '• “Việc của … không ảnh hưởng đến việc của … khác.”', { size: 14.5, b: true, anchor: 'start', hand: true, c: '#1e3a8a' });
-  L4 += nbText(46, 896, '→ Dùng công thức Nhị thức (Phải CM):', { size: 14.5, b: true, anchor: 'start', c: '#b91c1c' });
-  L4 += nbText(62, 924, '− Điều kiện: 1 XS như nhau trên mỗi nhánh', { size: 14, anchor: 'start', hand: true, c: '#1e3a8a' });
-  L4 += nbText(62, 954, '− Chỉ có thể 2 tình huống (TH) xảy ra.', { size: 14, anchor: 'start', hand: true, c: '#1e3a8a' });
+  /* ---- TANG 3: Phuong phap / cong thuc trong tung nhanh ---- */
 
-  L4 += nbArrow(825, 634, 825, 670, 'b', uid);
-  L4 += '<rect x="672" y="674" width="306" height="80" rx="3" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>';
-  L4 += nbText(825, 708, '+ Viết hàm PB XS', { size: 16.5, b: true, c: '#9d174d' });
-  L4 += nbText(825, 737, '+ Vẽ biểu đồ PB XS', { size: 16.5, b: true, c: '#9d174d' });
+  L3 += nbArrow(470, 358, 470, 394, 'b', uid);
+  L3 += t(470, 424, 'Quy tắc nhân XS', 17.5, false);
+  L3 += t(470, 452, 'Quy tắc cộng XS', 17.5, false);
+  L3 += nbArrow(470, 464, 470, 500, 'b', uid);
+  L3 += t(470, 534, 'Nhị thức', 21, true);
+  L3 += '<line x1="424" y1="542" x2="516" y2="542" stroke="' + BLUE + '" stroke-width="1.7"/>';
+  L3 += nbText(470, 571, '3 người mua hàng', { size: 16, c: INK, hand: true });
 
-  L4 += '<rect x="1058" y="568" width="314" height="186" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>';
-  L4 += nbText(1072, 596, 'Ghi chú chiều câu hỏi (092):', { size: 14.5, b: true, anchor: 'start', c: '#b45309' });
-  L4 += nbText(1072, 627, '• Chiều thuận: dùng CT XS đầy đủ', { size: 13.5, anchor: 'start', c: '#78350f' });
-  L4 += nbText(1072, 656, '• Chiều ngược: dùng Định lý Bayes', { size: 13.5, anchor: 'start', c: '#78350f' });
-  L4 += nbText(1072, 692, 'Xét chiều của chiều câu hỏi', { size: 13.5, italic: true, anchor: 'start', hand: true, c: '#92400e' });
-  L4 += nbText(1072, 720, 'trước khi chọn công thức.', { size: 13.5, italic: true, anchor: 'start', hand: true, c: '#92400e' });
+  L3 += t(845, 440, 'Dùng CT XS có đk', 16, false);
+  L3 += t(845, 468, 'Quy tắc nhân tổng quát', 15, false);
+
+  L3 += nbText(1085, 422, 'Biến cố đối / tổng / tích', { size: 15, c: INK, hand: true });
+
+  L3 += t(1325, 422, 'CT XS đầy đủ', 16.5, false);
+  L3 += t(1325, 452, 'ĐL Bayes', 16.5, false);
+
+  /* ---- TANG 4: Buoc ket bai tung nhanh ---- */
+  L4 += nbArrow(470, 581, 470, 613, 'b', uid);
+  L4 += t(470, 640, 'Viết hàm PB XS', 17, false);
+  L4 += t(470, 668, 'Vẽ biểu đồ PB XS', 17, false);
+
+  L4 += t(845, 528, '“Cả hai” đều dùng', 16, false);
+  L4 += t(845, 556, 'biểu đồ Venn', 16, false);
+
+  L4 += t(1085, 514, 'Viết hàm PB XS', 16.5, false);
+  L4 += t(1085, 542, 'Vẽ biểu đồ PB XS', 16.5, false);
 
   const inner = nbDefs(uid) +
     '<g data-layer="1">' + L1 + '</g><g data-layer="2">' + L2 + '</g>' +
     '<g data-layer="3">' + L3 + '</g><g data-layer="4">' + L4 + '</g>';
-  return svgShell(1390, 1010, inner, true);
+  return svgShell(1460, 725, inner, false);
 }
 
 /* ============ SO DO 2A: Theo vo 087 (bam 084/089) ============ */
@@ -2556,13 +2547,13 @@ const PAPER_IMAGES = {
 
   /* ---------- SODO PRACTICE ROOM ---------- */
   const SODO_TABS = [
-    { key: 's1', label: 'Sơ đồ 1 · Phép thử (Xác suất)', max: 4, svg: () => svgSodo1(),
-      srcNote: 'Bản giấy: ảnh 085 (khung Sơ đồ 1 tổng) + ảnh 092 (chi tiết nhánh Hành động tuần tự bôi màu, 2 cột Phụ thuộc).',
+    { key: 's1', label: 'Sơ đồ 1 · Phân loại phép thử', max: 4, svg: () => svgSodo1(),
+      srcNote: 'Bản SVG luyện chính vẽ theo cấu trúc đã chốt: nhánh Phụ thuộc tỏa thẳng 3 nhánh con (máy ảnh KT số / mua vé số / 3 cái hộp). Nút ảnh vở gốc (085, 092) giữ bên dưới nút phụ để tham khảo.',
       layers: [
-        'Tầng 1: Khung [Phép thử (Hành động)] → nhánh Loại trừ (ghi chú lề trái: Tiếng Pháp / Tiếng Hàn, chỉ 1 hành động, dùng sơ đồ Venn) và Tuần tự (2 hành động trở lên) → Độc lập / Phụ thuộc.',
-        'Tầng 2: Dưới Độc lập là 2 dòng “Quy tắc nhân XS / Quy tắc cộng XS” (kèm ví dụ 2 ng đi săn, 2 đồng xu); dưới Phụ thuộc tách 2 cột có vạch dọc ngăn: “Quy tắc nhân tổng quát” (cột giữa) và “CT XS đầy đủ & Bayes” (cột phải).',
-        'Tầng 3: Nhánh Độc lập đi xuống ô khung “Nhị thức” (ghi chú 3 ng mua hàng); cột giữa Phụ thuộc ghi bài mua máy ảnh KT số (CT XS có điều kiện / quy tắc nhân tổng quát, “cả hai” dùng bổ đề Venn) và bài mua vé số (biến cố đối/tổng/tích); cột phải là bài 3 cái hộp (1 bên CT XS đầy đủ, 1 bên ĐL Bayes).',
-        'Tầng 4: Bước kết bài trong khung hồng (viết hàm phân bố XS + vẽ biểu đồ), khung nét đứt câu chứng minh độc lập nguyên văn và 2 điều kiện dùng Nhị thức (phải CM), cột giữa viết hàm PB XS / vẽ biểu đồ, cột phải ghi chú chiều thuận/ngược của câu hỏi.' ] },
+        'Tầng 1: Khung chính Phép thử (Hành động) → Loại trừ (kèm 3 ý: Bài Tiếng Pháp / Tiếng Hàn, Chỉ 1 hành động, Dùng sơ đồ Venn) và Tuần tự (2 hành động trở lên) → Độc lập và Phụ thuộc.',
+        'Tầng 2: Tiêu đề mở đầu các nhánh con: Độc lập ghi ví dụ 2 người đi săn, 2 đồng xu (lưu ý viết thường “người”); Phụ thuộc tỏa thẳng 3 đường nhánh tới 3 tiêu đề ngang hàng: Bài mua máy ảnh KT số, Bài mua vé số, 3 cái hộp.',
+        'Tầng 3: Phương pháp từng nhánh: Độc lập đi xuống Quy tắc nhân XS / Quy tắc cộng XS rồi tới chữ Nhị thức gạch chân (kèm 3 người mua hàng); nhánh con 1 dùng CT XS có đk / Quy tắc nhân tổng quát; nhánh con 2 ghi biến cố đối / tổng / tích; nhánh con 3 ghi CT XS đầy đủ và ĐL Bayes.',
+        'Tầng 4: Bước kết trình bày: Độc lập sau Nhị thức đi xuống Viết hàm PB XS / Vẽ biểu đồ PB XS (làm bài thật nhớ thêm câu chứng minh độc lập và điều kiện nhị thức ở phần viết chữ); nhánh con 1 kết “Cả hai” đều dùng biểu đồ Venn; nhánh con 2 kết Viết hàm PB XS / Vẽ biểu đồ PB XS.' ] },
     { key: 's2a', label: 'Sơ đồ 2A · Dữ liệu (Buổi 7)', max: 3, svg: () => svgSodo2A(),
       srcNote: 'Bản giấy: ảnh 087 (bản bôi màu cam/xanh lá) — minh họa câu “It was very fun” / chấm 5 / số 3,625… từ vở 084; phần khai báo lấy từ ghi chú dưới bài làm 087, 089, 096.',
       layers: [
@@ -2591,7 +2582,7 @@ const PAPER_IMAGES = {
 
     $('app').innerHTML =
       '<div class="page-title">Phòng luyện vẽ 3 Sơ đồ — bản chuẩn theo vở giấy</div>' +
-      '<div class="page-sub">3 sơ đồ đã được vẽ lại bám sát <b>bản trên giấy (vở ghi)</b>: Sơ đồ 1 theo 085 + 092, Sơ đồ 2A theo 087, Sơ đồ 2B theo bản Chuan 091. Bật “Xem ảnh vở gốc” để đặt cạnh nét viết thật.</div>' +
+      '<div class="page-sub">3 sơ đồ luyện theo bản giấy/vở ghi: <b>Sơ đồ 1</b> theo cấu trúc Phụ thuộc tách 3 nhánh con, <b>Sơ đồ 2A</b> theo 087, <b>Sơ đồ 2B</b> theo bản Chuan 091. Bật “Xem ảnh vở gốc” để đặt cạnh ảnh chụp tham khảo.</div>' +
       '<div class="card no-print" style="padding:14px 16px;margin:14px 0">' +
         '<div class="toolbar" style="margin:0 0 10px" id="sodoTabs">' +
           SODO_TABS.map(t => '<button type="button" class="btn btn-sm' + (t.key === tab.key ? ' btn-primary' : '') + '" data-st="' + t.key + '">' + esc(t.label) + '</button>').join('') +
