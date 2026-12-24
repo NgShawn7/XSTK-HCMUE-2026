@@ -13,3 +13,6 @@ File HTML học thuộc cách trình bày Xác suất Thống kê (Lê Văn Đ�
   - Đồ thị minh họa tương tác, 24 Flashcards, 13 bẫy lỗi sai khi nhìn ảnh “Chuẩn”.
   - Công cụ nhận dạng dạng bài trong 15 giây.
   - Báo cáo đối chiếu 26 mục với file `.md`, có nút xuất báo cáo `.md` ngay trong trang.
+
+
+https://ngshawn7.github.io/XSTK-HCMUE-2026/
